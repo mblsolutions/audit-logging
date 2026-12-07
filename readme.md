@@ -138,7 +138,9 @@ AUDIT_LOGGING_CLIENT_IP_NETWORKS=
 ```
 
 Off Vapor the connecting address is `$request->ip()`, so the app's `TrustProxies` must trust its load balancer
-(for example `$proxies = '*'` behind an AWS ALB) for the Cloudflare edge to be seen.
+(for example `$proxies = '*'` behind an AWS ALB) for the Cloudflare edge to be seen. Trust only the proxies in front
+of the app: if `TrustProxies` trusts any address in `X-Forwarded-For` (for example `0.0.0.0/0`), a caller can
+send a Cloudflare IP in that header and have their own `CF-Connecting-IP` logged.
 
 ### Audit Logging Middleware
 

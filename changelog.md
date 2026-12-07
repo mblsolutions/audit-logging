@@ -1,6 +1,6 @@
 ## v2.2.0
 
-+ AB#136674 Log the Cloudflare visitor IP (CF-Connecting-IP) as the remote address when the request came from Cloudflare, and API Gateway's source IP instead of 127.0.0.1 on Vapor
++ AB#136674 Log the Cloudflare visitor IP (CF-Connecting-IP) as the remote address when the request came from Cloudflare, and use API Gateway's source IP (X-Vapor-Source-Ip) as the connecting address on Vapor
 
 ## v2.1.0
 
