@@ -74,6 +74,23 @@ return [
 
     /*
      |--------------------------------------------------------------------------
+     | Client IP
+     |--------------------------------------------------------------------------
+     |
+     | Header holding the visitor's IP when the app is behind Cloudflare. It is
+     | used only when the request came from a trusted network, so callers can't
+     | fake it. Leave the header empty to always use the connecting address.
+     | Trusted networks: comma separated CIDRs, empty for Cloudflare's ranges.
+     |
+     */
+
+    'client_ip' => [
+        'header' => env('AUDIT_LOGGING_CLIENT_IP_HEADER', 'CF-Connecting-IP'),
+        'trusted_networks' => env('AUDIT_LOGGING_CLIENT_IP_NETWORKS'),
+    ],
+
+    /*
+     |--------------------------------------------------------------------------
      | Loggable Elements
      |--------------------------------------------------------------------------
      |

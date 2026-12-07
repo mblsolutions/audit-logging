@@ -123,6 +123,23 @@ Values of `protected_keys` are masked in request and response bodies, headers, r
 Set `context_resolver` to a class implementing `MBLSolutions\AuditLogging\Contracts\ResolvesAuditContext` to add ids such
 as `account_id` or `order_id` to every event.
 
+### Client IP
+
+`remote_address` (the `ip` field in CloudWatch) is the visitor's IP from `CF-Connecting-IP`, but only when the request
+came from one of Cloudflare's IP ranges. Any other caller could fake the header, so their connecting address is logged
+instead. On Vapor the connecting address is API Gateway's source IP (`X-Vapor-Source-Ip`), because `REMOTE_ADDR` is
+always `127.0.0.1` there.
+
+```dotenv
+# Another header, or empty to always log the connecting address
+AUDIT_LOGGING_CLIENT_IP_HEADER=CF-Connecting-IP
+# Comma separated CIDRs to trust instead of Cloudflare's ranges
+AUDIT_LOGGING_CLIENT_IP_NETWORKS=
+```
+
+Off Vapor the connecting address is `$request->ip()`, so the app's `TrustProxies` must trust its load balancer
+(for example `$proxies = '*'` behind an AWS ALB) for the Cloudflare edge to be seen.
+
 ### Audit Logging Middleware
 
 To enable audit logging for routes there are multiple ways this can be achieved, middleware aliases has been created

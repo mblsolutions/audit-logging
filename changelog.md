@@ -1,3 +1,7 @@
+## v2.2.0
+
++ AB#136674 Log the Cloudflare visitor IP (CF-Connecting-IP) as the remote address when the request came from Cloudflare, and API Gateway's source IP instead of 127.0.0.1 on Vapor
+
 ## v2.1.0
 
 + Add CloudWatch and stack drivers
