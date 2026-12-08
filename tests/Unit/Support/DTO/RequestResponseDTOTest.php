@@ -112,4 +112,17 @@ class RequestResponseDTOTest extends LaravelTestCase
 
         $this->assertSame('/api/orders/123?page=2', $dto->uri);
     }
+
+    #[Test]
+    public function it_records_the_cloudflare_visitor_ip_as_the_remote_address(): void
+    {
+        $request = Request::create('/test', 'GET', [], [], [], [
+            'REMOTE_ADDR' => '173.245.48.10',
+            'HTTP_CF_CONNECTING_IP' => '203.0.113.8',
+        ]);
+
+        $dto = new RequestResponseDTO(LogType::WEB, $request, new Response('{}', 200));
+
+        $this->assertSame('203.0.113.8', $dto->remoteAddress);
+    }
 }

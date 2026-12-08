@@ -7,6 +7,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use JsonException;
+use MBLSolutions\AuditLogging\Support\ClientIp;
 use MBLSolutions\AuditLogging\Support\Concerns\ShouldMaskSensitiveData;
 
 class RequestResponseDTO
@@ -61,7 +62,7 @@ class RequestResponseDTO
         $this->uri = $this->handleUri($request);
         $this->status = $response->getStatusCode();
         $this->type = $type;
-        $this->remoteAddress = $request->ip();
+        $this->remoteAddress = ClientIp::resolve($request);
         $this->auth = $this->handleAuthData($auth);
         $this->requestHeaders = config('audit-logging.loggable.request_header') ? $this->convertHeadersToJson($request->headers?->all()) : null;
         $this->requestBody = config('audit-logging.loggable.request_body') ? $this->handleBodyIfJson($request) : null;
